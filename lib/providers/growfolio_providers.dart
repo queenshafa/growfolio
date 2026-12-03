@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/models/growfolio_models.dart';
+import '../core/storage/experience_storage.dart';
 
 class GrowfolioNotifier extends Notifier<GrowfolioState> {
   @override
   GrowfolioState build() {
-    return const GrowfolioState(
+    const initialState = GrowfolioState(
       themeMode: ThemeMode.light,
       currentTabIndex: 0,
       selectedJourneyCategory: null,
@@ -71,6 +73,20 @@ class GrowfolioNotifier extends Notifier<GrowfolioState> {
         lastUpdated: 'Nov 30, 2026',
       ),
     );
+
+    final savedExperiences = ref
+        .read(experienceStorageProvider)
+        .loadExperiences();
+    if (savedExperiences == null) return initialState;
+
+    return initialState.copyWith(
+      experiences: savedExperiences,
+      portfolio: PortfolioConfig(
+        headline: initialState.portfolio.headline,
+        selectedIds: savedExperiences.map((item) => item.id).toList(),
+        lastUpdated: initialState.portfolio.lastUpdated,
+      ),
+    );
   }
 
   void toggleTheme() {
@@ -93,11 +109,13 @@ class GrowfolioNotifier extends Notifier<GrowfolioState> {
     state = state.copyWith(selectedJourneyCategory: () => category);
   }
 
-  void addExperience(ExperienceItem item) {
+  Future<void> addExperience(ExperienceItem item) async {
+    final experiences = [item, ...state.experiences];
+    await ref.read(experienceStorageProvider).saveExperiences(experiences);
     state = state.copyWith(
-      experiences: [item, ...state.experiences],
-      selectedJourneyCategory: () => item.category,
-      currentTabIndex: 1,
+      experiences: experiences,
+      // selectedJourneyCategory: () => item.category,
+      // currentTabIndex: 1,
       portfolio: PortfolioConfig(
         headline: state.portfolio.headline,
         selectedIds: [item.id, ...state.portfolio.selectedIds],
@@ -124,3 +142,11 @@ class GrowfolioNotifier extends Notifier<GrowfolioState> {
 final growfolioProvider = NotifierProvider<GrowfolioNotifier, GrowfolioState>(
   GrowfolioNotifier.new,
 );
+
+final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
+  throw StateError('SharedPreferences must be initialized before app launch.');
+});
+
+final experienceStorageProvider = Provider<ExperienceStorage>((ref) {
+  return ExperienceStorage(ref.watch(sharedPreferencesProvider));
+});

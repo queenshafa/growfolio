@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/models/growfolio_models.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../form/widgets/smart_cover_image.dart';
 
 class JourneyPreviewList extends StatelessWidget {
   final List<ExperienceItem> items;
@@ -97,8 +98,8 @@ class JourneyPreviewList extends StatelessWidget {
                   const SizedBox(width: 12),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
-                      item.coverImageUrl!,
+                    child: SmartCoverImage(
+                      imageUrl: item.coverImageUrl!,
                       width: 68,
                       height: 52,
                       fit: BoxFit.cover,

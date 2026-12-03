@@ -43,6 +43,73 @@ class ExperienceItem {
     this.coverImageUrl,
     this.attachmentCount = 0,
   });
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'title': title,
+    'category': category.name,
+    'subType': subType,
+    'organization': organization,
+    'role': role,
+    'startDate': startDate,
+    'endDate': endDate,
+    'description': description,
+    'contribution': contribution,
+    'results': results,
+    'skills': skills,
+    'techStack': techStack,
+    'lessonsLearned': lessonsLearned,
+    'coverImageUrl': coverImageUrl,
+    'attachmentCount': attachmentCount,
+  };
+
+  factory ExperienceItem.fromJson(Map<String, dynamic> json) {
+    return ExperienceItem(
+      id: _readString(json, 'id'),
+      title: _readString(json, 'title'),
+      category: ExperienceCategory.values.byName(_readString(json, 'category')),
+      subType: _readString(json, 'subType'),
+      organization: _readString(json, 'organization'),
+      role: _readString(json, 'role'),
+      startDate: _readString(json, 'startDate'),
+      endDate: _readString(json, 'endDate'),
+      description: _readString(json, 'description'),
+      contribution: _readString(json, 'contribution'),
+      results: _readString(json, 'results'),
+      skills: _readStringList(json, 'skills'),
+      techStack: _readStringList(json, 'techStack'),
+      lessonsLearned: _readString(json, 'lessonsLearned'),
+      coverImageUrl: _readNullableString(json, 'coverImageUrl'),
+      attachmentCount: _readInt(json, 'attachmentCount'),
+    );
+  }
+}
+
+String _readString(Map<String, dynamic> json, String key) {
+  final value = json[key];
+  if (value is String) return value;
+  throw FormatException('Expected "$key" to be a string.');
+}
+
+String? _readNullableString(Map<String, dynamic> json, String key) {
+  final value = json[key];
+  if (value == null) return null;
+  if (value is String) return value;
+  throw FormatException('Expected "$key" to be a string or null.');
+}
+
+List<String> _readStringList(Map<String, dynamic> json, String key) {
+  final value = json[key];
+  if (value is List && value.every((item) => item is String)) {
+    return value.cast<String>();
+  }
+  throw FormatException('Expected "$key" to be a list of strings.');
+}
+
+int _readInt(Map<String, dynamic> json, String key) {
+  final value = json[key];
+  if (value is int) return value;
+  throw FormatException('Expected "$key" to be an integer.');
 }
 
 class FavoritePhoto {

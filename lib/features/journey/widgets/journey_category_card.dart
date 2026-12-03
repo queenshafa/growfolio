@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/models/growfolio_models.dart';
+import '../../form/widgets/smart_cover_image.dart';
 
 class JourneyCategoryCard extends StatelessWidget {
   final ExperienceCategory category;
@@ -27,7 +28,7 @@ class JourneyCategoryCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.network(imageUrl, fit: BoxFit.cover),
+            SmartCoverImage(imageUrl: imageUrl, fit: BoxFit.cover),
             Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(

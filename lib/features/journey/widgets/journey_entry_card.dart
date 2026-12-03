@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/models/growfolio_models.dart';
+import '../../form/widgets/smart_cover_image.dart';
 
 class JourneyEntryCard extends StatelessWidget {
   final ExperienceItem item;
@@ -17,7 +18,7 @@ class JourneyEntryCard extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           if (item.coverImageUrl != null)
-            Image.network(item.coverImageUrl!, fit: BoxFit.cover)
+            SmartCoverImage(imageUrl: item.coverImageUrl!, fit: BoxFit.cover)
           else
             Container(color: const Color(0xFF28374D)),
           Container(
