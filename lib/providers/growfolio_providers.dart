@@ -137,6 +137,33 @@ class GrowfolioNotifier extends Notifier<GrowfolioState> {
         ? 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800'
         : 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800';
   }
+
+  void updatePortfolio({String? headline, List<String>? selectedIds}) {
+    state = state.copyWith(
+      portfolio: PortfolioConfig(
+        headline: headline ?? state.portfolio.headline,
+        selectedIds: selectedIds ?? state.portfolio.selectedIds,
+        lastUpdated: 'Just now',
+      ),
+    );
+  }
+
+  void togglePortfolioEntry(String entryId) {
+    final current = List<String>.from(state.portfolio.selectedIds);
+    if (current.contains(entryId)) {
+      current.remove(entryId);
+    } else {
+      current.add(entryId);
+    }
+    updatePortfolio(selectedIds: current);
+  }
+
+  void updateExperience(ExperienceItem updated) {
+    final updatedList = state.experiences
+        .map((e) => e.id == updated.id ? updated : e)
+        .toList();
+    state = state.copyWith(experiences: updatedList);
+  }
 }
 
 final growfolioProvider = NotifierProvider<GrowfolioNotifier, GrowfolioState>(
