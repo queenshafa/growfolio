@@ -4,6 +4,8 @@ import 'package:growfolio/providers/growfolio_providers.dart';
 
 import '../../core/theme/app_theme.dart';
 import 'widgets/included_entries_card.dart';
+import 'widgets/portfolio_builder_modal.dart';
+import 'widgets/portfolio_pdf_preview_modal.dart';
 import 'widgets/portfolio_summary_card.dart';
 
 class PortfolioScreen extends ConsumerWidget {
@@ -70,6 +72,8 @@ class PortfolioScreen extends ConsumerWidget {
             profile: state.profile,
             portfolio: state.portfolio,
             selectedCount: selectedItems.length,
+            onPreview: () => PortfolioPdfPreviewModal.show(context),
+            onEditBuilder: () => PortfolioBuilderModal.show(context),
           ),
           const SizedBox(height: 16),
           IncludedEntriesCard(
@@ -77,46 +81,50 @@ class PortfolioScreen extends ConsumerWidget {
             totalEntries: state.experiences.length,
           ),
           const SizedBox(height: 14),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(
-              color: isDark ? AppColors.darkCard : AppColors.lightCard,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: isDark
-                        ? AppColors.darkCardAlt
-                        : AppColors.lightSoftBlue,
-                    borderRadius: BorderRadius.circular(11),
-                  ),
-                  child: Icon(
-                    Icons.picture_as_pdf_outlined,
-                    size: 18,
-                    color: isDark ? AppColors.primary : AppColors.primaryDark,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    'Export Portfolio as PDF',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: textColor,
+          InkWell(
+            onTap: () => PortfolioPdfPreviewModal.show(context),
+            borderRadius: BorderRadius.circular(22),
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              decoration: BoxDecoration(
+                color: isDark ? AppColors.darkCard : AppColors.lightCard,
+                borderRadius: BorderRadius.circular(22),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: isDark
+                          ? AppColors.darkCardAlt
+                          : AppColors.lightSoftBlue,
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: Icon(
+                      Icons.picture_as_pdf_outlined,
+                      size: 18,
+                      color: isDark ? AppColors.primary : AppColors.primaryDark,
                     ),
                   ),
-                ),
-                Icon(
-                  Icons.arrow_forward_rounded,
-                  size: 18,
-                  color: isDark ? AppColors.darkMuted : AppColors.lightMuted,
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Export Portfolio as PDF',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: textColor,
+                      ),
+                    ),
+                  ),
+                  Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 18,
+                    color: isDark ? AppColors.darkMuted : AppColors.lightMuted,
+                  ),
+                ],
+              ),
             ),
           ),
         ],

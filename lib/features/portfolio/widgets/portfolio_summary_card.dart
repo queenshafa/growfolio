@@ -7,12 +7,16 @@ class PortfolioSummaryCard extends StatelessWidget {
   final StudentProfile profile;
   final PortfolioConfig portfolio;
   final int selectedCount;
+  final VoidCallback onPreview;
+  final VoidCallback onEditBuilder;
 
   const PortfolioSummaryCard({
     super.key,
     required this.profile,
     required this.portfolio,
     required this.selectedCount,
+    required this.onPreview,
+    required this.onEditBuilder,
   });
 
   @override
@@ -83,7 +87,7 @@ class PortfolioSummaryCard extends StatelessWidget {
             children: [
               Expanded(
                 child: FilledButton.icon(
-                  onPressed: () {},
+                  onPressed: onPreview,
                   icon: const Icon(Icons.visibility_outlined, size: 17),
                   label: const Text('Preview'),
                   style: FilledButton.styleFrom(
@@ -98,7 +102,7 @@ class PortfolioSummaryCard extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: FilledButton.icon(
-                  onPressed: () {},
+                  onPressed: onEditBuilder,
                   icon: const Icon(Icons.edit_outlined, size: 17),
                   label: const Text('Edit Builder'),
                   style: FilledButton.styleFrom(
